@@ -1,7 +1,6 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "devCommand": "npm run dev",
   "installCommand": "npm install",
   "framework": "vite",
   "rewrites": [
@@ -15,16 +14,8 @@
       "source": "/(.*)",
       "headers": [
         {
-          "key": "Cross-Origin-Embedder-Policy",
-          "value": "require-corp"
-        },
-        {
-          "key": "Cross-Origin-Opener-Policy",
-          "value": "same-origin"
-        },
-        {
           "key": "Permissions-Policy",
-          "value": "camera=*, microphone=*, gyroscope=*, accelerometer=*, magnetometer=*"
+          "value": "camera=*, gyroscope=*, accelerometer=*, magnetometer=*"
         }
       ]
     }
