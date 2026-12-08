@@ -23,10 +23,13 @@ function ArSessionRoute() {
   return <ArGamePage key={levelId} />;
 }
 
+// GitHub Pages serves the app under /<repo>/; Vite injects that as BASE_URL
+const ROUTER_BASENAME = import.meta.env.BASE_URL.replace(/\/$/, '');
+
 export function App() {
   return (
     <GameProvider>
-      <BrowserRouter>
+      <BrowserRouter basename={ROUTER_BASENAME}>
         <Layout>
           <Routes>
             {/* Main requirement: Dashboard opens first */}
