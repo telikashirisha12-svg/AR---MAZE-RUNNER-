@@ -28,7 +28,12 @@ jobs:
       - run: npm ci
 
       # Project sites are served from /<repo>/, so build against that base path
-      - run: npm run build -- --base=/AR---MAZE-RUNNER-/
+      - name: Build
+        env:
+          PAGES_BASE: /AR---MAZE-RUNNER-/
+        run: |
+          npm run build
+          grep -q '/AR---MAZE-RUNNER-/assets/' dist/index.html
 
       # GitHub Pages has no SPA rewrites; 404.html is served (URL preserved)
       # for deep links like /ar-session/2, and the router resolves them.
